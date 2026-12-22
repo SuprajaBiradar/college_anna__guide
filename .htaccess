@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(README\.md|build_pages\.py)$">
+  Require all denied
+</FilesMatch>

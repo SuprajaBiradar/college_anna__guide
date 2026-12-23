@@ -1,9 +1,38 @@
+import { db } from "./firebase.js";
+import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 (() => {
- const status=(form,msg,error=false)=>{const el=form.querySelector('.form-status');if(!el)return;el.textContent=msg;el.className='form-status show'+(error?' error':'');};
- document.querySelectorAll('[data-public-form]').forEach(form=>form.addEventListener('submit',async e=>{
-  e.preventDefault();if(!form.reportValidity())return;
-  const data=Object.fromEntries(new FormData(form).entries());data.type=form.dataset.publicForm;
-  try{const res=await fetch('api/submit.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const out=await res.json();if(!res.ok)throw new Error(out.message||'Submission failed.');status(form,out.message||'Thank you. Your submission is awaiting review.');form.reset();}
-  catch(err){status(form,'The secure submission service is not configured on this preview. Please contact us on WhatsApp to share your feedback or question.',true);}
- }));
+  const setStatus = (form, message, error = false) => {
+    const el = form.querySelector(".form-status");
+    if (el) { el.textContent = message; el.className = "form-status show" + (error ? " error" : ""); }
+  };
+  document.querySelectorAll("[data-public-form]").forEach(form => {
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const type = form.dataset.publicForm;
+      const name = String(data.name || "").trim();
+      const course = String(data.course || "").trim();
+      const message = String(data.message || "").trim();
+      const rating = Number(data.rating);
+      if (!name || !course || !message || name.length > 60 || message.length > 1500 ||
+          (type === "review" && (!Number.isInteger(rating) || rating < 1 || rating > 5))) {
+        setStatus(form, "Please complete all fields correctly.", true); return;
+      }
+      const button = form.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      try {
+        await addDoc(collection(db, type === "review" ? "reviews" : "questions"), {
+          name, course, message, ...(type === "review" ? { rating } : {}),
+          status: "pending", createdAt: serverTimestamp()
+        });
+        setStatus(form, "Thank you! Your submission was received and is awaiting administrator approval.");
+        form.reset();
+      } catch (error) {
+        console.error(error);
+        setStatus(form, "Submission failed. Please check your connection and try again.", true);
+      } finally { if (button) button.disabled = false; }
+    });
+  });
 })();

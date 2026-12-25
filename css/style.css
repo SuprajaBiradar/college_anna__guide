@@ -2032,3 +2032,129 @@ select {
     flex: 1 1 auto
   }
 }
+
+/* =========================================
+   COLLEGE ANNA GUIDE - LARGE YOUTUBE PLAYER
+========================================= */
+
+.youtube-section {
+  background: #f7f9fc;
+}
+
+.youtube-feature {
+  width: 100%;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 22px;
+  box-shadow: 0 16px 45px rgba(11, 45, 112, .09);
+}
+
+.youtube-feature-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.youtube-label {
+  display: inline-block;
+  color: #d71920;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.youtube-feature-header h3 {
+  color: #0b2d70;
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 9px 0;
+}
+
+.youtube-feature-header p {
+  color: #617087;
+  margin: 0;
+}
+
+.youtube-subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 12px 23px;
+  border-radius: 30px;
+  background: #d71920;
+  color: #ffffff;
+  font-weight: 750;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.youtube-subscribe:hover {
+  background: #b9151b;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.youtube-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #111111;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+}
+
+.youtube-player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.youtube-feature-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  color: #617087;
+  font-size: 13px;
+}
+
+.youtube-feature-footer a {
+  color: #0b2d70;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.youtube-feature-footer a:hover {
+  color: #d71920;
+}
+
+@media (max-width: 700px) {
+  .youtube-feature {
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .youtube-feature-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .youtube-subscribe {
+    width: 100%;
+  }
+
+  .youtube-player {
+    border-radius: 10px;
+  }
+
+  .youtube-feature-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

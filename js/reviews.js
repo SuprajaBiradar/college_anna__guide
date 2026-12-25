@@ -35,7 +35,7 @@ import {
 
     if (type === "review") {
       const rating = Math.max(0, Math.min(5, Number(item.rating || 0)));
-      meta.textContent = "★".repeat(rating) + " · Approved review";
+      meta.textContent = "★".repeat(rating) + " · Review";
     } else {
       meta.textContent = item.response
         ? "Question · Answered by College Anna Guide"
@@ -119,7 +119,7 @@ import {
     reviewsHost,
     "reviews",
     "review",
-    "No approved reviews have been published yet."
+    "No reviews have been published yet."
   );
 
   // Live approved questions and team responses

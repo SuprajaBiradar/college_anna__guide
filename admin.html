@@ -1,1 +1,187 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review moderation | College Anna Guide</title><link rel="stylesheet" href="css/style.css"></head><body><section class="page-hero"><div class="container"><div class="breadcrumb"><a href="index.html">Home</a> / Administration</div><h1>Submission moderation</h1><p>Private administration area for reviewing public submissions.</p></div></section><section class="section"><div class="container"><div class="form-card" id="login-card"><h2>Administrator sign in</h2><form id="login-form"><div class="field"><label for="admin-email">Administrator email</label><input id="admin-email" type="email" required autocomplete="username"></div><div class="field"><label for="admin-password">Password</label><input id="admin-password" type="password" required autocomplete="current-password"></div><p class="form-note">Sign in using the administrator account created in Firebase Authentication.</p><button class="btn" type="submit">Sign in</button><div class="form-status" role="status"></div></form></div><div id="moderation" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Review and moderation queue</h2><button class="btn outline small" id="logout">Sign out</button></div><div id="queue" class="empty-state">Connecting to Firebase…</div></div></div></section><footer class="site-footer"><div class="container"><div class="footer-grid"><div><div class="footer-brand"><img src="images/college-anna-guide-logo.webp" alt=""><strong>COLLEGE ANNA GUIDE</strong></div><p>Honest Guidance. Right Direction.</p></div><div><h3>Website</h3><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Our Admission Services</a><a href="reviews.html">Reviews & Questions</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a></div></div><div><h3>Social channels</h3><div class="footer-socials"><a href="https://whatsapp.com/channel/0029VbCMMRp7z4kWiSlh6i1d" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">◉</a><a href="https://www.instagram.com/collegeannaguide?knvt=dHd6OWh5NW55Y2Ny" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a><a href="https://x.com/Collegeanna_28" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a></div></div></div><div class="copyright">© <span data-year></span> College Anna Guide. All rights reserved.</div></div></footer><script src="js/main.js" defer></script><script type="module" src="js/admin.js"></script></body></html>
+<!--<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Review moderation | College Anna Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb"><a href="index.html">Home</a> / Administration</div>
+            <h1>Submission moderation</h1>
+            <p>Private administration area for reviewing public submissions.</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="form-card" id="login-card">
+                <h2>Administrator sign in</h2>
+                <form id="login-form">
+                    <div class="field"><label for="admin-email">Administrator email</label><input id="admin-email"
+                            type="email" required autocomplete="username"></div>
+                    <div class="field"><label for="admin-password">Password</label><input id="admin-password"
+                            type="password" required autocomplete="current-password"></div>
+                    <p class="form-note">Sign in using the administrator account created in Firebase Authentication.</p>
+                    <button class="btn" type="submit">Sign in</button>
+                    <div class="form-status" role="status"></div>
+                </form>
+            </div>
+            <div id="moderation" class="hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                    <h2>Review and moderation queue</h2><button class="btn outline small" id="logout">Sign out</button>
+                </div>
+                <div id="queue" class="empty-state">Connecting to Firebase…</div>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><img src="images/college-anna-guide-logo.webp" alt=""><strong>COLLEGE ANNA
+                            GUIDE</strong></div>
+                    <p>Honest Guidance. Right Direction.</p>
+                </div>
+                <div>
+                    <h3>Website</h3>
+                    <div class="footer-links"><a href="index.html">Home</a><a href="services.html">Our Admission
+                            Services</a><a href="reviews.html">Reviews & Questions</a><a href="about.html">About
+                            Us</a><a href="contact.html">Contact Us</a></div>
+                </div>
+                <div>
+                    <h3>Social channels</h3>
+                    <div class="footer-socials"><a href="https://whatsapp.com/channel/0029VbCMMRp7z4kWiSlh6i1d"
+                            target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">◉</a><a
+                            href="https://www.instagram.com/collegeannaguide?knvt=dHd6OWh5NW55Y2Ny" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram">◎</a><a href="https://x.com/Collegeanna_28"
+                            target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a></div>
+                </div>
+            </div>
+            <div class="copyright">© <span data-year></span> College Anna Guide. All rights reserved.</div>
+        </div>
+    </footer>
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>-->
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0b2d70">
+    <title>Admin moderation | College Anna Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+    <header class="admin-header">
+        <div class="container admin-header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/college-anna-guide-logo.webp" alt="College Anna Guide logo">
+                <span><strong>COLLEGE ANNA GUIDE</strong><small>Administrator panel</small></span>
+            </a>
+            <a class="admin-back-link" href="reviews.html">← Reviews &amp; Questions</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero admin-page-hero">
+            <div class="container">
+                <div class="breadcrumb"><a href="index.html">Home</a> / Admin</div>
+                <h1>Comments &amp; Questions</h1>
+                <p>Review new submissions, publish suitable content and manage previously approved items.</p>
+            </div>
+        </section>
+
+        <section class="section admin-section">
+            <div class="container">
+                <div class="form-card admin-login-card" id="login-card">
+                    <h2>Administrator sign in</h2>
+                    <p>Sign in with the administrator account created in Firebase Authentication.</p>
+                    <form id="login-form">
+                        <div class="field"><label for="admin-email">Administrator email</label><input id="admin-email"
+                                type="email" required autocomplete="username"></div>
+                        <div class="field"><label for="admin-password">Password</label><input id="admin-password"
+                                type="password" required autocomplete="current-password"></div>
+                        <div class="form-status" role="status" aria-live="polite"></div>
+                        <button class="btn" type="submit">Sign in</button>
+                    </form>
+                </div>
+
+                <div id="moderation" class="hidden">
+                    <div class="admin-toolbar">
+                        <div><span class="eyebrow">Live moderation</span>
+                            <h2>Submission inbox</h2>
+                            <p>Newest submissions appear first. Changes update automatically.</p>
+                        </div>
+                        <button class="btn outline small" id="logout" type="button">Sign out</button>
+                    </div>
+
+                    <div class="admin-filters">
+                        <div class="admin-filter-field">
+                            <label for="date-preset">Date range</label>
+                            <select id="date-preset">
+                                <option value="all">All time</option>
+                                <option value="today">Today</option>
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                                <option value="custom">Custom dates</option>
+                            </select>
+                        </div>
+                        <div class="admin-filter-field"><label for="date-from">From</label><input id="date-from"
+                                type="date" disabled></div>
+                        <div class="admin-filter-field"><label for="date-to">To</label><input id="date-to" type="date"
+                                disabled></div>
+                        <div class="admin-filter-field admin-search-field"><label for="admin-search">Search
+                                submissions</label><input id="admin-search" type="search"
+                                placeholder="Name, course or message"></div>
+                    </div>
+
+                    <div class="admin-count-panel">
+                        <span>Matching submissions</span>
+                        <strong id="visible-count" aria-live="polite">0</strong>
+                    </div>
+
+                    <div class="admin-tabs" role="tablist" aria-label="Submission status">
+                        <button class="admin-tab active" type="button" role="tab" aria-selected="true"
+                            data-status="all">New Comments <span id="count-all">0</span></button>
+                        <button class="admin-tab" type="button" role="tab" aria-selected="false"
+                            data-status="pending">Pending <span id="count-pending">0</span></button>
+                        <button class="admin-tab" type="button" role="tab" aria-selected="false"
+                            data-status="approved">Approved <span id="count-approved">0</span></button>
+                        <button class="admin-tab" type="button" role="tab" aria-selected="false"
+                            data-status="rejected">Rejected <span id="count-rejected">0</span></button>
+                    </div>
+
+                    <div id="queue" class="admin-queue" aria-live="polite">
+                        <div class="empty-state">Connecting to Firebase…</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-brand"><img src="images/college-anna-guide-logo.webp" alt=""><strong>COLLEGE ANNA
+                    GUIDE</strong></div>
+            <p>Honest Guidance. Right Direction.</p>
+            <div class="copyright">© <span data-year></span> College Anna Guide. All rights reserved.</div>
+        </div>
+    </footer>
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>
